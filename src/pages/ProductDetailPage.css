@@ -30,9 +30,12 @@
 }
 
 .vastra-pdp-gallery {
+  position: sticky;
+  top: 96px;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
 }
 
 .vastra-pdp-main-img {
@@ -333,6 +336,9 @@
 @media (max-width: 900px) {
   .vastra-pdp-page {
     padding-top: 86px;
+  }
+  .vastra-pdp-gallery {
+    position: static;
   }
   .vastra-pdp-grid {
     grid-template-columns: 1fr;

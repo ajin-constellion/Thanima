@@ -201,3 +201,16 @@
     padding: 10px 12px;
   }
 }
+
+@media (max-width: 380px) {
+  .vastra-nav-container {
+    padding: 0 10px;
+  }
+  .vastra-nav-actions {
+    gap: 6px;
+  }
+  .vastra-icon-btn {
+    padding: 4px 8px;
+    font-size: 0.76rem;
+  }
+}

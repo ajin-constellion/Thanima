@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
 }
 
 .vastra-product-media {
@@ -142,8 +143,9 @@
   .vastra-quick-add {
     opacity: 1;
     transform: translateY(0);
-    padding: 8px 10px;
-    font-size: 0.76rem;
+    padding: 7px 10px;
+    font-size: 0.74rem;
+    background-color: rgba(92, 41, 19, 0.88);
     left: 8px;
     right: 8px;
     bottom: 8px;
