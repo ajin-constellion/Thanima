@@ -1,0 +1,80 @@
+.vastra-slideshow {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vastra-slideshow-frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background-color: var(--bg-soft);
+  box-shadow: var(--shadow-elevated);
+}
+
+.vastra-slideshow-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vastra-slideshow-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 20px 18px;
+  background: linear-gradient(to top, rgba(26, 26, 26, 0.72), transparent);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.vastra-slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(242, 233, 218, 0.88);
+  backdrop-filter: blur(6px);
+  color: var(--accent-maroon);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.vastra-slide-btn:hover {
+  background: #ffffff;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.vastra-slide-btn.prev {
+  left: 14px;
+}
+
+.vastra-slide-btn.next {
+  right: 14px;
+}
+
+.vastra-slide-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.vastra-slide-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(92, 41, 19, 0.25);
+  transition: width 0.28s ease, background-color 0.28s ease;
+}
+
+.vastra-slide-dot.is-active {
+  width: 24px;
+  background: var(--accent-maroon);
+}

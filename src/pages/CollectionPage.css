@@ -1,0 +1,60 @@
+.vastra-collection-page {
+  padding-top: 96px;
+}
+
+.vastra-collection-hero {
+  padding: clamp(32px, 4vw, 56px) 0 var(--section-pad-y);
+}
+
+.vastra-collection-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.vastra-collection-count {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.vastra-sort-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.vastra-sort-select {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-white);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.vastra-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+@media (max-width: 960px) {
+  .vastra-collection-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  .vastra-collection-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}

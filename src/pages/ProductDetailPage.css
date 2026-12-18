@@ -1,0 +1,342 @@
+.vastra-pdp-page {
+  padding-top: 108px;
+}
+
+.vastra-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+.vastra-breadcrumb a:hover {
+  color: var(--accent-maroon);
+}
+
+.vastra-breadcrumb .current {
+  color: var(--accent-maroon);
+  font-weight: 500;
+}
+
+.vastra-pdp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  margin-bottom: 72px;
+}
+
+.vastra-pdp-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vastra-pdp-main-img {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background-color: var(--bg-soft);
+  box-shadow: var(--shadow-elevated);
+}
+
+.vastra-pdp-main-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vastra-pdp-thumbs {
+  display: flex;
+  gap: 12px;
+}
+
+.vastra-pdp-thumb {
+  width: 80px;
+  height: 104px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 2px solid transparent;
+  opacity: 0.7;
+  transition: all 0.2s ease;
+}
+
+.vastra-pdp-thumb.is-active,
+.vastra-pdp-thumb:hover {
+  opacity: 1;
+  border-color: var(--accent-maroon);
+}
+
+.vastra-pdp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vastra-pdp-info {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.vastra-pdp-badge {
+  align-self: flex-start;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-maroon);
+  color: var(--bg-cream);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.vastra-pdp-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  color: var(--accent-maroon);
+  line-height: 1.15;
+}
+
+.vastra-pdp-price {
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.vastra-pdp-desc {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.vastra-pdp-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vastra-pdp-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vastra-pdp-label {
+  display: flex;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.vastra-pdp-label strong {
+  color: var(--text-primary);
+}
+
+.vastra-size-guide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.84rem;
+  color: var(--accent-maroon);
+  text-decoration: underline;
+}
+
+.vastra-color-swatches {
+  display: flex;
+  gap: 10px;
+}
+
+.vastra-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vastra-swatch.is-selected {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px var(--bg-cream), 0 0 0 4px var(--accent-maroon);
+}
+
+.vastra-size-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vastra-size-pill {
+  min-width: 48px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-subtle);
+  background-color: var(--surface-white);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.vastra-size-pill.is-selected {
+  background-color: var(--accent-maroon);
+  border-color: var(--accent-maroon);
+  color: var(--text-white);
+}
+
+.vastra-pdp-qty {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  font-weight: 600;
+}
+
+.vastra-pdp-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.vastra-pdp-subactions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.vastra-pdp-wishlist-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--accent-maroon);
+  font-weight: 500;
+}
+
+.vastra-pdp-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: #1f6b3b;
+  font-weight: 500;
+}
+
+.vastra-accordions {
+  display: flex;
+  flex-direction: column;
+}
+
+.vastra-accordion-item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.vastra-accordion-trigger {
+  width: 100%;
+  padding: 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  color: var(--accent-maroon);
+}
+
+.vastra-accordion-content {
+  padding-bottom: 16px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Related */
+.vastra-related-section {
+  padding: 32px 0 var(--section-pad-y);
+}
+
+.vastra-related-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--accent-maroon);
+  margin-bottom: 24px;
+}
+
+.vastra-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Modal */
+.vastra-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  background: rgba(17, 17, 17, 0.5);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.vastra-modal {
+  width: min(460px, 100%);
+  background: var(--bg-cream);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-elevated);
+}
+
+.vastra-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.vastra-modal-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--accent-maroon);
+}
+
+.vastra-size-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.vastra-size-table th,
+.vastra-size-table td {
+  padding: 12px 14px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.9rem;
+}
+
+.vastra-size-table th {
+  background: var(--accent-maroon);
+  color: var(--bg-cream);
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .vastra-pdp-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .vastra-related-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
