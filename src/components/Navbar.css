@@ -177,18 +177,29 @@
   .vastra-nav-links {
     display: none;
   }
-  .vastra-nav-mobile-btn {
-    display: inline-flex;
-  }
   .vastra-nav-container {
-    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 14px 0 18px;
     height: 54px;
+  }
+  .vastra-nav-logo {
+    order: -1;
+    margin-right: auto;
+    justify-self: start;
   }
   .vastra-nav-logo h4 {
     font-size: clamp(1.35rem, 4.5vw, 1.7rem);
   }
   .vastra-nav-actions {
     gap: 8px;
+  }
+  .vastra-nav-mobile-btn {
+    display: inline-flex;
+    order: 3;
+    padding: 6px 2px 6px 6px;
   }
   .vastra-icon-btn {
     padding: 5px 9px;
