@@ -138,9 +138,44 @@
   white-space: nowrap;
 }
 
-@media (hover: none) {
+@media (hover: none), (max-width: 768px) {
   .vastra-quick-add {
     opacity: 1;
     transform: translateY(0);
+    padding: 8px 10px;
+    font-size: 0.76rem;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .vastra-product-media {
+    border-radius: var(--radius-md);
+  }
+  .vastra-product-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .vastra-product-title {
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+  .vastra-product-price {
+    font-size: 0.88rem;
+  }
+  .vastra-product-badge {
+    top: 8px;
+    left: 8px;
+    padding: 3px 9px;
+    font-size: 0.68rem;
+  }
+  .vastra-wishlist-btn {
+    top: 8px;
+    right: 8px;
+    width: 30px;
+    height: 30px;
   }
 }

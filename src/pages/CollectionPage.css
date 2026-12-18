@@ -52,9 +52,23 @@
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 640px) {
+  .vastra-collection-page {
+    padding-top: 78px;
+  }
+  .vastra-collection-toolbar {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
   .vastra-collection-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .vastra-collection-grid {
+    grid-template-columns: 1fr;
   }
 }

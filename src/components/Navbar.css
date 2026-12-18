@@ -182,8 +182,22 @@
   }
   .vastra-nav-container {
     padding: 0 14px;
+    height: 54px;
+  }
+  .vastra-nav-logo h4 {
+    font-size: clamp(1.35rem, 4.5vw, 1.7rem);
+  }
+  .vastra-nav-actions {
+    gap: 8px;
   }
   .vastra-icon-btn {
-    padding: 6px 10px;
+    padding: 5px 9px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .vastra-nav-wrap {
+    padding: 10px 12px;
   }
 }
