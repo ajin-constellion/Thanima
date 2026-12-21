@@ -154,8 +154,8 @@
 }
 
 .vastra-swatch {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 2px solid rgba(0, 0, 0, 0.14);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -193,12 +193,21 @@
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: 16px;
-  padding: 8px 16px;
+  gap: 8px;
+  padding: 4px 8px;
   border-radius: var(--radius-pill);
   background-color: var(--surface-white);
   border: 1px solid var(--border-subtle);
   font-weight: 600;
+}
+
+.vastra-pdp-qty button {
+  min-width: 36px;
+  min-height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--accent-maroon);
 }
 
 .vastra-pdp-actions {
@@ -229,7 +238,7 @@
   align-items: center;
   gap: 6px;
   font-size: 0.86rem;
-  color: #1f6b3b;
+  color: var(--status-success);
   font-weight: 500;
 }
 

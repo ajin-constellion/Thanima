@@ -58,6 +58,15 @@ export default function ProductDetailPage() {
     setQuantity(1);
   }, [product]);
 
+  useEffect(() => {
+    if (!sizeGuideOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSizeGuideOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [sizeGuideOpen]);
+
   const wishlisted = isWishlisted(product.id);
   const gallery = [product.image, product.hoverImage].filter(Boolean);
   const related = PRODUCTS.filter(
@@ -216,7 +225,7 @@ export default function ProductDetailPage() {
                 className="vastra-pdp-wishlist-link"
                 onClick={() => toggleWishlist(product)}
               >
-                <Heart size={16} fill={wishlisted ? '#5c2913' : 'none'} />
+                <Heart size={16} fill={wishlisted ? 'var(--accent-maroon)' : 'none'} />
                 <span>{wishlisted ? 'Saved in wishlist' : 'Add to wishlist'}</span>
               </button>
               <span className="vastra-pdp-stock">
@@ -287,6 +296,9 @@ export default function ProductDetailPage() {
             onClick={() => setSizeGuideOpen(false)}
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="size-guide-title"
               className="vastra-modal"
               initial={{ opacity: 0, scale: 0.94, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -294,7 +306,7 @@ export default function ProductDetailPage() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="vastra-modal-head">
-                <h3>Thanima Drape &amp; Blouse Guide</h3>
+                <h3 id="size-guide-title">Thanima Drape &amp; Blouse Guide</h3>
                 <button aria-label="Close size guide" onClick={() => setSizeGuideOpen(false)}>
                   <X size={20} />
                 </button>

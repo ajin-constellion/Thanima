@@ -26,6 +26,17 @@ body {
   line-height: 1.5;
   overflow-x: hidden;
   max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background-color: var(--accent-maroon);
+  color: var(--bg-cream);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-copper);
+  outline-offset: 3px;
 }
 
 img {
@@ -96,15 +107,16 @@ h1, h2, h3, h4, .font-display {
   display: flex;
   gap: 20px;
   width: max-content;
-  will-change: transform;
 }
 
 .marquee-track.animate-marquee {
   animation: vastraMarquee 38s linear infinite;
+  will-change: transform;
 }
 
 .marquee-track.animate-marquee-slow {
   animation: vastraMarquee 48s linear infinite;
+  will-change: transform;
 }
 
 .marquee-viewport:hover .marquee-track {
@@ -178,4 +190,19 @@ h1, h2, h3, h4, .font-display {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-maroon);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-viewport {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .marquee-track.animate-marquee,
+  .marquee-track.animate-marquee-slow {
+    animation: none;
+    will-change: auto;
+  }
 }

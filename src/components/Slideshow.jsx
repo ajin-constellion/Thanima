@@ -1,23 +1,32 @@
 import { useState, useEffect } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import './Slideshow.css';
 
 export default function Slideshow({ slides }) {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
+    if (paused || prefersReducedMotion) return;
     const id = setInterval(() => {
       setIndex((prev) => (prev + 1) % slides.length);
     }, 4200);
     return () => clearInterval(id);
-  }, [slides.length]);
+  }, [slides.length, paused, prefersReducedMotion]);
 
   const prev = () => setIndex((i) => (i - 1 + slides.length) % slides.length);
   const next = () => setIndex((i) => (i + 1) % slides.length);
 
   return (
-    <div className="vastra-slideshow">
+    <div
+      className="vastra-slideshow"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       <div className="vastra-slideshow-frame">
         <AnimatePresence mode="wait">
           <motion.img
@@ -49,6 +58,7 @@ export default function Slideshow({ slides }) {
           <button
             key={i}
             aria-label={`Go to slide ${i + 1}`}
+            aria-current={i === index ? 'true' : undefined}
             className={`vastra-slide-dot ${i === index ? 'is-active' : ''}`}
             onClick={() => setIndex(i)}
           />

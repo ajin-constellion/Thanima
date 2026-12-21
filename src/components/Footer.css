@@ -83,7 +83,7 @@
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(242, 233, 218, 0.6);
+  color: rgba(242, 233, 218, 0.85);
 }
 
 .vastra-support-link {
@@ -107,7 +107,11 @@
   gap: 16px;
   padding-top: 28px;
   font-size: 0.86rem;
-  color: rgba(242, 233, 218, 0.72);
+  color: rgba(242, 233, 218, 0.88);
+}
+
+.vastra-footer :focus-visible {
+  outline-color: var(--bg-cream);
 }
 
 .vastra-footer-policies {

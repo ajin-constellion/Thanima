@@ -63,18 +63,28 @@
 .vastra-slide-dots {
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: 2px;
 }
 
 .vastra-slide-dot {
+  position: relative;
+  min-width: 28px;
+  min-height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.vastra-slide-dot::after {
+  content: '';
   width: 8px;
   height: 8px;
   border-radius: var(--radius-pill);
-  background: rgba(92, 41, 19, 0.25);
+  background: rgba(92, 41, 19, 0.28);
   transition: width 0.28s ease, background-color 0.28s ease;
 }
 
-.vastra-slide-dot.is-active {
+.vastra-slide-dot.is-active::after {
   width: 24px;
   background: var(--accent-maroon);
 }

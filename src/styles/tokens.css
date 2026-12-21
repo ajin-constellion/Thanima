@@ -23,6 +23,9 @@
   --border-light: #dbdbdb;
   --border-subtle: rgba(0, 0, 0, 0.14);
 
+  --status-success: #1f6b3b;
+  --status-danger: #b91c1c;
+
   /* Typography */
   --font-display: 'El Messiri', Georgia, serif;
   --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;

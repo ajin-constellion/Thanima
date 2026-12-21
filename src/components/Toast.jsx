@@ -7,6 +7,8 @@ export default function Toast() {
 
   return (
     <div
+      role="status"
+      aria-live="polite"
       style={{
         position: 'fixed',
         bottom: '28px',
@@ -27,10 +29,10 @@ export default function Toast() {
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 360, damping: 28 }}
             style={{
-              backgroundColor: '#5c2913',
-              color: '#f2e9da',
+              backgroundColor: 'var(--accent-maroon)',
+              color: 'var(--bg-cream)',
               padding: '12px 22px',
-              borderRadius: '999px',
+              borderRadius: 'var(--radius-pill)',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',

@@ -70,9 +70,9 @@ export default function HomePage() {
         <div className="container vastra-hero-content">
           <motion.div
             className="vastra-hero-intro"
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 1.4, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="vastra-hero-subtitle">{HERO_DATA.subtitle}</p>
             <a
@@ -87,9 +87,9 @@ export default function HomePage() {
 
           <motion.h1
             className="vastra-hero-wordmark"
-            initial={{ opacity: 0, y: 36 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 1.25, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.7, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
           >
             THANIMA
           </motion.h1>
@@ -210,7 +210,7 @@ export default function HomePage() {
                 <div className="vastra-review-body">
                   <div className="vastra-review-stars" aria-label={`${rev.rating} out of 5 stars`}>
                     {Array.from({ length: rev.rating }).map((_, sIdx) => (
-                      <Star key={sIdx} size={15} fill="#b87f5c" color="#b87f5c" />
+                      <Star key={sIdx} size={15} fill="var(--accent-copper)" color="var(--accent-copper)" />
                     ))}
                   </div>
                   <p className="vastra-review-quote">{rev.quote}</p>

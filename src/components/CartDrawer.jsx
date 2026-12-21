@@ -1,5 +1,6 @@
+import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X, Plus, Minus, Trash2, ShoppingBag } from 'lucide-react';
+import { X, Plus, Minus, Trash2, ShoppingBag, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import './Drawer.css';
@@ -14,6 +15,25 @@ export default function CartDrawer() {
     removeFromCart,
     clearCart,
   } = useStore();
+  const [orderPlacedTotal, setOrderPlacedTotal] = useState(null);
+
+  useEffect(() => {
+    if (!isCartOpen) {
+      setOrderPlacedTotal(null);
+      return;
+    }
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setIsCartOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isCartOpen, setIsCartOpen]);
+
+  const handleCheckout = () => {
+    const total = cartSubtotal;
+    clearCart();
+    setOrderPlacedTotal(total);
+  };
 
   return (
     <AnimatePresence>
@@ -26,6 +46,9 @@ export default function CartDrawer() {
           onClick={() => setIsCartOpen(false)}
         >
           <motion.aside
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cart-drawer-title"
             className="drawer-panel"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
@@ -35,21 +58,47 @@ export default function CartDrawer() {
           >
             <div className="drawer-header">
               <div className="drawer-title-group">
-                <ShoppingBag size={20} color="var(--accent-maroon)" />
-                <h3>Your Bag ({cart.reduce((s, i) => s + i.quantity, 0)})</h3>
+                <ShoppingBag size={20} color="var(--accent-maroon)" aria-hidden="true" />
+                <h3 id="cart-drawer-title">
+                  Your Bag ({cart.reduce((s, i) => s + i.quantity, 0)})
+                </h3>
               </div>
-              <button className="drawer-close" aria-label="Close bag" onClick={() => setIsCartOpen(false)}>
+              <button
+                className="drawer-close"
+                aria-label="Close bag"
+                onClick={() => setIsCartOpen(false)}
+              >
                 <X size={20} />
               </button>
             </div>
 
             <div className="drawer-body">
-              {cart.length === 0 ? (
+              {orderPlacedTotal !== null ? (
+                <div className="drawer-empty">
+                  <CheckCircle2 size={46} strokeWidth={1.4} color="var(--status-success)" />
+                  <p>Order Inquiry Noted</p>
+                  <span>
+                    Thank you for choosing Thanima. Your demo order summary of ₹
+                    {orderPlacedTotal.toLocaleString('en-IN')} has been recorded.
+                  </span>
+                  <Link
+                    to="/kasavu-sarees"
+                    className="btn-primary"
+                    onClick={() => setIsCartOpen(false)}
+                  >
+                    Continue Browsing
+                  </Link>
+                </div>
+              ) : cart.length === 0 ? (
                 <div className="drawer-empty">
                   <ShoppingBag size={42} strokeWidth={1.2} color="var(--accent-copper)" />
                   <p>Your shopping bag is empty.</p>
                   <span>Explore our curated Kasavu, Kuthampully silk, and Kerala mural sarees.</span>
-                  <Link to="/kasavu-sarees" className="btn-primary" onClick={() => setIsCartOpen(false)}>
+                  <Link
+                    to="/kasavu-sarees"
+                    className="btn-primary"
+                    onClick={() => setIsCartOpen(false)}
+                  >
                     Explore Collection
                   </Link>
                 </div>
@@ -86,14 +135,14 @@ export default function CartDrawer() {
                         <div className="drawer-item-controls">
                           <div className="qty-pill">
                             <button
-                              aria-label="Decrease quantity"
+                              aria-label={`Decrease quantity of ${item.shortName}`}
                               onClick={() => updateCartQty(item.id, item.size, item.color, -1)}
                             >
                               <Minus size={13} />
                             </button>
                             <span>{item.quantity}</span>
                             <button
-                              aria-label="Increase quantity"
+                              aria-label={`Increase quantity of ${item.shortName}`}
                               onClick={() => updateCartQty(item.id, item.size, item.color, 1)}
                             >
                               <Plus size={13} />
@@ -101,7 +150,7 @@ export default function CartDrawer() {
                           </div>
                           <button
                             className="drawer-remove-btn"
-                            aria-label="Remove item"
+                            aria-label={`Remove ${item.shortName} from bag`}
                             onClick={() => removeFromCart(item.id, item.size, item.color)}
                           >
                             <Trash2 size={15} />
@@ -127,11 +176,7 @@ export default function CartDrawer() {
                   <button
                     className="btn-primary"
                     style={{ width: '100%' }}
-                    onClick={() => {
-                      alert(`Thank you for your interest in Thanima! Order summary total: ₹${cartSubtotal.toLocaleString('en-IN')}. (Demo showcase — no payment processed)`);
-                      clearCart();
-                      setIsCartOpen(false);
-                    }}
+                    onClick={handleCheckout}
                   >
                     Proceed to Checkout
                   </button>

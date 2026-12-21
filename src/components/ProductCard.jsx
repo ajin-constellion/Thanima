@@ -33,7 +33,7 @@ export default function ProductCard({ product, index = 0, compact = false }) {
             toggleWishlist(product);
           }}
         >
-          <Heart size={16} fill={wishlisted ? '#5c2913' : 'none'} />
+          <Heart size={16} fill={wishlisted ? 'var(--accent-maroon)' : 'none'} />
         </motion.button>
 
         <Link to={`/product-list/${product.slug}`} className="vastra-product-img-link">

@@ -27,6 +27,15 @@ export default function Navbar() {
     setMobileOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
   return (
     <>
       <header className={`vastra-nav-wrap ${scrolled ? 'is-scrolled' : ''}`}>
@@ -96,6 +105,9 @@ export default function Navbar() {
             onClick={() => setMobileOpen(false)}
           >
             <motion.aside
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation"
               className="vastra-mobile-drawer"
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}

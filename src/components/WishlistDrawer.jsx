@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, Heart, ShoppingBag, Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -6,6 +7,15 @@ import './Drawer.css';
 
 export default function WishlistDrawer() {
   const { wishlist, isWishlistOpen, setIsWishlistOpen, toggleWishlist, addToCart } = useStore();
+
+  useEffect(() => {
+    if (!isWishlistOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setIsWishlistOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isWishlistOpen, setIsWishlistOpen]);
 
   return (
     <AnimatePresence>
@@ -18,6 +28,9 @@ export default function WishlistDrawer() {
           onClick={() => setIsWishlistOpen(false)}
         >
           <motion.aside
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="wishlist-drawer-title"
             className="drawer-panel"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
@@ -27,8 +40,8 @@ export default function WishlistDrawer() {
           >
             <div className="drawer-header">
               <div className="drawer-title-group">
-                <Heart size={20} color="var(--accent-maroon)" />
-                <h3>Wishlist ({wishlist.length})</h3>
+                <Heart size={20} color="var(--accent-maroon)" aria-hidden="true" />
+                <h3 id="wishlist-drawer-title">Wishlist ({wishlist.length})</h3>
               </div>
               <button className="drawer-close" aria-label="Close wishlist" onClick={() => setIsWishlistOpen(false)}>
                 <X size={20} />
